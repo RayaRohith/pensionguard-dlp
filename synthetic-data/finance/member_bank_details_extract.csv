@@ -1,0 +1,27 @@
+# SYNTHETIC TEST DATA - NOT REAL PERSONS - PensionGuard DLP lab
+member_id,name,dob,nino,address,sort_code,account_number,pot_value_gbp
+PG-770487,William Jennings,1955-04-11,EA 77 75 72 C,"1 Marie Manors, North Colinborough, B83 3TY",41-38-27,23756669,369785
+PG-876646,Sarah Reed-Walsh,1960-04-19,XC 61 91 76 D,"Flat 35, Colin Light, West Leighview, W8 6DX",14-13-21,39345092,136981
+PG-629903,Aimee Hurst-Taylor,1965-07-25,ZA 58 85 08 B,"3 Robinson Walk, Port Oliver, FY75 5QH",93-99-79,66306997,130574
+PG-571029,Aaron Harrison,1969-03-05,YL 84 87 49 A,"327 Dixon Route, Lake Victor, L0 6LD",30-99-64,55667651,160684
+PG-263032,Ruth Hawkins,1956-08-16,JN 10 71 75 A,"Studio 7, Arthur Dam, Lake Chelsea, M9G 5JF",58-22-55,56164955,331526
+PG-377370,Louis Green,1947-07-10,BT 56 22 75 A,"269 Emma Light, Hillside, E8 5EN",58-20-80,49349722,449846
+PG-759176,Ms Carole Harper,1970-06-27,ZP 60 53 97 B,"148 Carl Landing, New Melanie, N7 1QN",18-15-94,40587988,420310
+PG-403445,Jacqueline Smith,1965-03-22,CK 90 85 73 A,"718 Scott Shoals, Mayburgh, NG9 3XH",58-45-68,95320121,206277
+PG-270555,Dean Matthews-Davies,1958-08-16,OP 21 96 84 C,"Flat 3, Philip Junction, New Andreabury, L0B 3DB",99-97-92,19583482,334360
+PG-765822,Dr Alan Lewis,1955-05-24,HY 76 45 44 B,"299 Smith Mountains, Batesville, KY5P 7BE",30-69-58,46231783,350544
+PG-821590,Nicole Briggs,1949-08-20,XK 71 78 70 C,"8 Davidson Falls, Bethanybury, W8 0XA",17-39-14,52339391,225325
+PG-380746,Elaine Thompson,1962-06-11,CJ 95 74 92 C,"02 Metcalfe Loaf, Sandraport, SN87 3NH",37-93-73,63100814,352039
+PG-581141,Leah Newman,1947-12-29,GL 14 64 13 B,"9 Kerr Walk, North Natasha, G1 3RE",81-78-43,88461803,239622
+PG-711878,Harry Jackson,1947-04-09,PP 22 99 74 B,"Studio 99H, Hudson Ford, Shaneview, CO47 1AT",75-73-21,16323852,72487
+PG-260265,Lawrence Turner,1948-05-30,HS 62 53 80 A,"Flat 51, Lauren Haven, South Paige, GU9X 8NE",59-58-86,72820592,292408
+PG-363626,Holly Clark,1949-07-24,XA 71 33 28 A,"Flat 93T, Martin Roads, Leannefort, ZE0 6LB",97-78-44,96028436,193349
+PG-216970,Zoe Vaughan,1967-08-06,MS 16 58 40 D,"786 Nathan Club, New Alan, PA8 6FB",10-43-74,33978249,281171
+PG-211579,Shannon Sutton-Coles,1947-04-11,MX 63 85 51 B,"315 Simpson Summit, East Ben, S02 6JL",29-57-30,82394227,423224
+PG-656116,Diana Griffiths,1947-03-28,AN 51 23 40 A,"7 Rogers Underpass, East Peter, DG6N 1LQ",24-56-49,42138745,45369
+PG-352572,Conor Matthews,1964-02-29,YC 08 98 14 D,"4 Kimberley Greens, North Jodiechester, SS5 9WE",18-78-26,27232410,360899
+PG-598369,Ms Pamela Thomas,1960-10-03,XH 27 79 32 D,"61 Johnson Shore, Lake Cliffordhaven, SG6 6NX",37-79-98,36998038,388790
+PG-426858,Alison Burton,1958-10-26,PP 45 93 81 D,"Studio 8, Leon Heights, South Rosemary, N7H 3WU",25-41-38,18593410,192254
+PG-122056,Mr Hugh Cunningham,1963-06-16,YY 24 12 92 B,"4 Joe Drive, North Duncanfort, E7G 6UR",10-19-90,17901903,135031
+PG-170674,Anne Lynch,1946-02-08,BN 07 42 99 B,"Flat 28, Parker Gateway, South Aaronmouth, NG8W 7ZW",45-95-72,38754377,297713
+PG-238739,Dr Tracy Reid,1962-01-26,YZ 49 56 31 B,"Flat 48, Johnson Harbor, Hamiltonport, M55 2FJ",70-62-34,22660194,65819
