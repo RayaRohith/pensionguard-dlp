@@ -1,73 +1,119 @@
-# PensionGuard DLP Ops
+# PensionGuard L1 DLP Triage Runbook
 
-**A Microsoft Purview Data Loss Prevention lab for a simulated UK pension provider, run the way an L1 data security team works.**
+**Owner:** Data Security Operations (L1) | **Escalation:** Data Security Engineering (L2) | **Version:** 1.0 | **Review:** quarterly
 
-PensionGuard is a fictional pension provider that holds member National Insurance numbers, bank details and health data. This lab protects that data across Exchange, SharePoint and OneDrive. Sensitive data is classified with sensitivity labels, detected with built-in and custom sensitive info types, and enforced with tiered DLP rules. Every alert is triaged with a documented L1 runbook.
+> All data referenced in this lab is synthetic. No real persons.
 
-> **Lab, not production.** Built in a Microsoft 365 E5 trial tenant. All data is synthetic, generated in Python, and represents no real person.
+## 1. Purpose
+This runbook sets out how L1 analysts triage Microsoft Purview DLP alerts consistently. The goal is to protect member data, meet UK GDPR and Consumer Duty obligations, and keep audit-ready evidence for every decision.
 
-## Why this matters
-Pension providers hold some of the most sensitive personal data in financial services. In 2025 the ICO fined Capita £14m after a breach that exposed pension members' NI numbers, bank details and passport scans. DLP and access governance are the controls that stop that happening.
+## 2. Scope
+- **Policy:** PG-DLP-01 Member Data External Sharing (Exchange, SharePoint, OneDrive)
+- **Rules:**
+  - R1 Low volume member PII (warn, override allowed)
+  - R2 Bulk NINO extract (block)
+  - R3 Special category label (block)
+- **Alert sources:** the Purview DLP Alerts page and Microsoft Defender XDR Incidents
 
-## What's built
+## 3. Severity and SLA
 
-| Component | Detail | Status |
+| Priority | Typical trigger | Acknowledge | Triage complete |
+|---|---|---|---|
+| P1 | R2 bulk extract, or R3 special category data that left the organisation | 30 min | 4 hours |
+| P2 | R3 blocked attempt; R1 with a suspicious override justification | 2 hours | 1 business day |
+| P3 | R1 with a valid business justification | 1 business day | 3 business days |
+| P4 | Confirmed false positive | 3 business days | 5 business days |
+
+## 4. Triage procedure
+
+### Step 1: Acknowledge
+Assign the alert to yourself in Purview and set its status to **Investigating**. Open a Jira ticket with the alert ID.
+
+### Step 2: Gather context
+Record the following:
+- Who: the user and their department
+- What: which rule, which sensitive info type, how many instances, which label
+- Where: email or file share, and the recipient domain
+- When: the timestamp
+- Action taken: blocked, warned or overridden
+
+Use the alert details, Activity explorer, and an audit log search on the user and time window.
+
+### Step 3: Validate the match
+- **True positive:** genuine member PII.
+- **False positive:** lookalike data, for example a date or reference number matching the sort code pattern.
+  - Record which pattern matched.
+  - Raise a tuning request to L2 with a sample.
+
+### Step 4: Assess business justification
+- Is the recipient an approved third party? Check the supplier register, for example the outsourced administrator.
+- Is a secure channel available instead, such as the member portal or encrypted email?
+- Was the override justification specific and credible?
+
+### Step 5: Decide and act
+
+| Outcome | Action |
+|---|---|
+| False positive | Close as FP and raise a tuning request |
+| Legitimate business need | Close and recommend the secure channel to the user |
+| Policy breach, no data left | Educate the user, notify their line manager, close |
+| Data left the organisation | Escalate to L2 and the DPO immediately (P1). Start the 72-hour ICO breach assessment clock |
+| Possible fraud or pension scam | Escalate to Fraud and L2 (P1). Do not contact the member until Fraud advises |
+
+### Step 6: Document for audit
+The ticket must record:
+- the evidence and screenshots
+- the decision and the reasoning behind it
+- who was notified and when
+
+Close the alert in Purview with a matching comment.
+
+## 5. Scenario playbooks
+
+### 5.1 Bulk member extract emailed externally (R2)
+1. Confirm the block held and no copy left via another channel.
+2. Check whether the recipient is an approved supplier.
+3. Escalate as P1 to L2 even when blocked, because a bulk extract attempt is high risk.
+4. Reference case: ICO fined Capita £14m (2025) after a breach exposing pension members' data.
+
+### 5.2 Transfer request with pension scam red flags
+**Indicators:**
+- receiving scheme not on the FCA register
+- early release before age 55 (57 from 2028)
+- "loan" or cashback offers
+- cold calls or pressure to act quickly
+
+**Actions:**
+1. Escalate to Fraud.
+2. Follow the TPR and FCA scam guidance.
+3. Record which red flags were present.
+
+### 5.3 Special category data shared externally (R3)
+Health data is special category data under UK GDPR Article 9.
+1. Confirm the label was applied correctly.
+2. Escalate as P2, or P1 if the data was accessed externally.
+
+### 5.4 Override with weak justification (R1)
+Examples of weak justifications: "test", "ok", or a blank reason.
+1. Contact the user.
+2. Confirm the recipient.
+3. Educate the user. Repeat offenders go to their line manager.
+
+## 6. KRIs reported weekly
+- Alert volume by rule
+- False positive rate
+- Mean time to acknowledge
+- Mean time to triage
+- SLA breaches
+- Override rate
+- P1 count
+
+## 7. Control mapping
+
+| Control | Requirement | How this runbook supports it |
 |---|---|---|
-| Tenant | Microsoft 365 (Office 365 E5) trial, 3 staff personas: Member Services, Finance, Pension Transfers | Done |
-| Audit | Unified audit log enabled via Exchange Online PowerShell (the portal check failed on the new tenant) | Done |
-| Sensitivity labels | Public, Internal, Confidential - Customer, Highly Confidential - Special Category; footer marking; justification required to downgrade; default label Internal | Done |
-| Custom sensitive info type | UK Bank Sort Code and Account Number: regex primary element, plus account number and banking keywords within 300 characters; High and Medium confidence patterns to suppress date and reference lookalikes | Done |
-| DLP policy PG-DLP-01 | R1 low volume PII (1-9 NINO, card or bank details) warns with override; R2 bulk NINO extract (10+) blocks; R3 Special Category label shared externally blocks | Done (deployed) |
-| Synthetic data | Python (Faker en_GB): member extract, statements, transfer request with scam red flags, beneficiary nomination, ill-health application, decoys | Done |
-| L1 triage runbook | P1-P4 severity and SLAs, 6-step triage, 4 scenario playbooks, ICO 72-hour escalation, KRIs, control mapping | Done |
-| Leak tests T1-T5 and alert triage | Email and share tests from each persona, triaged with the runbook | In progress |
-| Alert automation | Microsoft Graph `security/alerts_v2` pulled into Jira with priority and SLA, scheduled in GitHub Actions | Planned |
-| Weekly KRI report | Alert volume, false-positive rate, time to triage, override rate | Planned |
-
-## DLP rule design
-
-| Rule | Trigger | Action | Severity |
-|---|---|---|---|
-| R1 | 1-9 NINO, card or sort code matches shared externally | Policy tip; override with business justification | Medium |
-| R2 | 10+ NINOs shared externally (bulk extract) | Block, no override | High |
-| R3 | File labelled Highly Confidential - Special Category shared externally | Block, no override | High |
-
-A tiered design keeps the business working (staff get warned and can justify) while stopping high-impact leaks outright.
-
-## Test plan
-
-| Test | Persona | Action | Expected |
-|---|---|---|---|
-| T1 | Member Services | Email a member statement externally | R1 policy tip, Medium alert |
-| T2 | Finance | Email the 25-member bank details extract | R2 block, High alert |
-| T3 | Pension Transfers | Share the labelled ill-health application | R3 block, High alert |
-| T4 | Pension Transfers | Email a transfer request with scam red flags | R1 alert, fraud playbook |
-| T5 | Member Services | Email meeting notes containing dates and references | No alert (false-positive check) |
-
-## Repository
-```
-generate_data.py          Synthetic data generator (seeded, repeatable)
-synthetic-data/           Generated test files (synthetic only)
-triage/                   L1 DLP triage runbook and playbooks
-docs/                     Screenshots of labels, SIT test and DLP rules
-```
-
-## Run the generator
-```bash
-python -m venv .venv && .venv\Scripts\activate
-pip install faker python-docx
-python generate_data.py
-```
-
-## Control mapping
-- ISO 27001:2022 A.5.12 and A.5.13 (classification and labelling), A.8.12 (data leakage prevention), A.5.24-A.5.28 (incident management)
-- NIST CSF 2.0 PR.DS (data security), DE.AE (adverse event analysis), RS.AN (incident analysis)
-- UK GDPR Article 32 (security of processing), Article 33 (72-hour breach notification), Article 9 (special category data)
-
-## Limitations
-- Office 365 E5 trial: no Endpoint DLP. The trial expires after 30 days, so configuration and evidence are exported to this repo.
-- Lab users only, synthetic data only. Policy tuning reflects lab volumes, not production.
-- Data Access Governance (for example Varonis, SharePoint Advanced Management) is not in the trial. A permissions and oversharing report via Microsoft Graph is planned.
-
-## Stack
-Microsoft Purview (Information Protection, DLP, Audit), Microsoft Defender XDR, Exchange Online PowerShell, Microsoft 365, Python (Faker, python-docx), GitHub.
+| ISO 27001 A.5.12 / A.5.13 | Classification and labelling | Labels drive R3 |
+| ISO 27001 A.8.12 | Data leakage prevention | PG-DLP-01 rules |
+| ISO 27001 A.5.24 to A.5.28 | Incident management and evidence | Steps 1 to 6 |
+| NIST CSF 2.0 DE.AE / RS.AN | Detect and analyse | Triage steps 2 to 4 |
+| UK GDPR Art. 32, 33 | Security of processing, 72-hour breach notification | Step 5 escalation |
